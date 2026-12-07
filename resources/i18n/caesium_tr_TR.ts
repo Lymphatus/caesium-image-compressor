@@ -375,7 +375,7 @@ Tüm hakları saklıdır.</translation>
     </message>
     <message>
         <source>Progressive</source>
-        <translation type="unfinished"></translation>
+        <translation>Aşamalı</translation>
     </message>
     <message>
         <source>Help</source>
@@ -577,7 +577,7 @@ Kaydedildi: %4 (%5%)</translation>
     <message>
         <location filename="../../src/MainWindow.cpp" line="1512"/>
         <source>Recompress failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Başarısız olanları yeniden sıkıştır</translation>
     </message>
     <message>
         <location filename="../../src/MainWindow.cpp" line="899"/>
@@ -610,15 +610,15 @@ Kaydedildi: %4 (%5%)</translation>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished">Otomatik</translation>
+        <translation>Otomatik</translation>
     </message>
     <message>
         <source>Light</source>
-        <translation type="unfinished"></translation>
+        <translation>Açık</translation>
     </message>
     <message>
         <source>Dark</source>
-        <translation type="unfinished"></translation>
+        <translation>Koyu</translation>
     </message>
     <message>
         <source>No action</source>
