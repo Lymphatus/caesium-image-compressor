@@ -212,13 +212,40 @@ else ()
     set(LIBCAESIUM_EXTERNAL_PATH ${LIBCAESIUM_SOURCE_DIR}/target/${LIBCAESIUM_BUILD_TYPE}/libcaesium.so)
 endif ()
 
+# On macOS, build libcaesium for every architecture in CMAKE_OSX_ARCHITECTURES
+# (e.g. -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" for a universal app) and merge
+# the slices with lipo, so the app can run natively on Apple Silicon instead of
+# depending on Rosetta 2.
+set(LIBCAESIUM_BUILD_COMMAND ${CARGO} build ${CARGO_BUILD_FLAGS} ${CARGO_TARGET})
+if (APPLE AND NOT LIBCAESIUM AND CMAKE_OSX_ARCHITECTURES)
+    set(LIBCAESIUM_OUTPUT_DIR ${LIBCAESIUM_SOURCE_DIR}/target/${LIBCAESIUM_BUILD_TYPE})
+    set(LIBCAESIUM_BUILD_COMMAND ${CMAKE_COMMAND} -E make_directory ${LIBCAESIUM_OUTPUT_DIR})
+    set(LIBCAESIUM_SLICES "")
+    foreach (OSX_ARCH IN LISTS CMAKE_OSX_ARCHITECTURES)
+        if (OSX_ARCH STREQUAL "arm64")
+            set(RUST_APPLE_TARGET aarch64-apple-darwin)
+        elseif (OSX_ARCH STREQUAL "x86_64")
+            set(RUST_APPLE_TARGET x86_64-apple-darwin)
+        else ()
+            message(FATAL_ERROR "Unsupported macOS architecture for libcaesium: ${OSX_ARCH}")
+        endif ()
+        list(APPEND LIBCAESIUM_BUILD_COMMAND
+                COMMAND ${CMAKE_COMMAND} -E env MACOSX_DEPLOYMENT_TARGET=${CMAKE_OSX_DEPLOYMENT_TARGET}
+                ${CARGO} build ${CARGO_BUILD_FLAGS} --target=${RUST_APPLE_TARGET})
+        list(APPEND LIBCAESIUM_SLICES ${LIBCAESIUM_SOURCE_DIR}/target/${RUST_APPLE_TARGET}/${LIBCAESIUM_BUILD_TYPE}/libcaesium.dylib)
+    endforeach ()
+    list(APPEND LIBCAESIUM_BUILD_COMMAND
+            COMMAND lipo -create ${LIBCAESIUM_SLICES} -output ${LIBCAESIUM_OUTPUT_DIR}/libcaesium.dylib)
+    set(LIBCAESIUM_EXTERNAL_PATH ${LIBCAESIUM_OUTPUT_DIR}/libcaesium.dylib)
+endif ()
+
 if (NOT LIBCAESIUM)
     ExternalProject_Add(
             libcaesium
             GIT_REPOSITORY https://github.com/Lymphatus/libcaesium
             GIT_TAG ${LIBCAESIUM_VERSION}
             CONFIGURE_COMMAND ""
-            BUILD_COMMAND ${CARGO} build ${CARGO_BUILD_FLAGS} ${CARGO_TARGET}
+            BUILD_COMMAND ${LIBCAESIUM_BUILD_COMMAND}
             INSTALL_COMMAND ""
             BINARY_DIR ${LIBCAESIUM_SOURCE_DIR}
             LOG_OUTPUT_ON_FAILURE ON

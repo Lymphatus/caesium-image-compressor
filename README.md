@@ -91,6 +91,15 @@ cmake -B build_dir -DCMAKE_PREFIX_PATH=/path/to/Qt/version -G "MinGW Makefiles"
 cmake -B build_dir -DCMAKE_PREFIX_PATH=/path/to/Qt/version/macos -DLIBSSH_INCLUDE_DIR=/libssh/dir/include -DSPARKLE_INCLUDE_DIR=/usr/local/Caskroom/sparkle/1.27.1/Sparkle.framework/Versions/Current/Headers
 ```
 
+By default the app is built for the architecture of the build machine. To build a universal app that runs natively on
+both Apple Silicon and Intel Macs (recommended for releases, since Rosetta 2 is being phased out), install both Rust
+targets and pass `CMAKE_OSX_ARCHITECTURES`:
+
+```
+rustup target add aarch64-apple-darwin x86_64-apple-darwin
+cmake -B build_dir -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_PREFIX_PATH=/path/to/Qt/version/macos -DLIBSSH_INCLUDE_DIR=/libssh/dir/include -DSPARKLE_INCLUDE_DIR=/usr/local/Caskroom/sparkle/1.27.1/Sparkle.framework/Versions/Current/Headers
+```
+
 ###### Linux
 
 Make sure you have all the requirements installed with you own package manager
