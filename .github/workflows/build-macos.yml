@@ -1,0 +1,80 @@
+name: Build macOS (universal)
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, 'fix/**' ]
+    paths-ignore:
+      - 'README.md'
+      - 'LICENSE'
+      - '.clang-format'
+      - 'setup.iss'
+      - '.github/ISSUE_TEMPLATE/**'
+  pull_request:
+    branches: [ main ]
+    paths-ignore:
+      - 'README.md'
+      - 'LICENSE'
+      - '.clang-format'
+      - 'setup.iss'
+      - '.github/ISSUE_TEMPLATE/**'
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    env:
+      SPARKLE_VERSION: '1.27.1'
+      APP_NAME: 'Caesium Image Compressor'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          aqtversion: '==3.1.*'
+          version: '6.8.2'
+          host: 'mac'
+          target: 'desktop'
+          arch: 'clang_64'
+          modules: 'qtimageformats'
+          cache: true
+
+      - name: Install Rust targets
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
+      - name: Setup Sparkle
+        run: |
+          curl -sSL -o sparkle.tar.xz "https://github.com/sparkle-project/Sparkle/releases/download/${SPARKLE_VERSION}/Sparkle-${SPARKLE_VERSION}.tar.xz"
+          mkdir -p sparkle && tar -xf sparkle.tar.xz -C sparkle
+          sudo cp -R sparkle/Sparkle.framework /Library/Frameworks/Sparkle.framework
+
+      - name: Configure CMake
+        run: >
+          cmake -B build
+          -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+          -DCMAKE_PREFIX_PATH="${{ env.QT_ROOT_DIR }}"
+          -DSPARKLE_INCLUDE_DIR=/Library/Frameworks/Sparkle.framework/Headers
+          -DLIBSSH_INCLUDE_DIR=/usr/local/include
+
+      - name: Build
+        run: cmake --build build --config Release --target caesium_image_compressor
+
+      - name: Bundle
+        run: |
+          APP="build/${APP_NAME}.app"
+          mkdir -p "$APP/Contents/Frameworks"
+          cp build/libcaesium-prefix/src/libcaesium/target/release/libcaesium.dylib "$APP/Contents/Frameworks/"
+          cp -R /Library/Frameworks/Sparkle.framework "$APP/Contents/Frameworks/"
+          "${QT_ROOT_DIR}/bin/macdeployqt" "$APP"
+          codesign --force --deep --sign - "$APP"
+          echo "--- Architectures ---"
+          lipo -info "$APP/Contents/MacOS/${APP_NAME}"
+          lipo -info "$APP/Contents/Frameworks/libcaesium.dylib"
+          ditto -c -k --keepParent "$APP" caesium-macos-universal.zip
+
+      - name: Upload app
+        uses: actions/upload-artifact@v4
+        with:
+          name: caesium-macos-universal
+          path: caesium-macos-universal.zip
