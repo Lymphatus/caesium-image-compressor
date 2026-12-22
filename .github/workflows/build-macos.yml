@@ -20,7 +20,8 @@ on:
 
 jobs:
   build-macos:
-    runs-on: macos-latest
+    # Qt 6.8.2 links AGL, which was removed from the macOS 26 SDK: stay on Xcode 16
+    runs-on: macos-15
     env:
       SPARKLE_VERSION: '1.27.1'
       APP_NAME: 'Caesium Image Compressor'
@@ -68,10 +69,22 @@ jobs:
           cp -R /Library/Frameworks/Sparkle.framework "$APP/Contents/Frameworks/"
           "${QT_ROOT_DIR}/bin/macdeployqt" "$APP"
           codesign --force --deep --sign - "$APP"
-          echo "--- Architectures ---"
-          lipo -info "$APP/Contents/MacOS/${APP_NAME}"
-          lipo -info "$APP/Contents/Frameworks/libcaesium.dylib"
           ditto -c -k --keepParent "$APP" caesium-macos-universal.zip
+
+      - name: Verify bundle
+        run: |
+          APP="build/${APP_NAME}.app"
+          for BIN in "$APP/Contents/MacOS/${APP_NAME}" "$APP/Contents/Frameworks/libcaesium.dylib"; do
+            lipo "$BIN" -verify_arch arm64 x86_64
+            for ARCH in arm64 x86_64; do
+              LIBS=$(otool -arch "$ARCH" -L "$BIN" | tail -n +2)
+              echo "$LIBS"
+              if echo "$LIBS" | grep -E '^[[:space:]]+/' | grep -vE '^[[:space:]]+/(System|usr/lib)/'; then
+                echo "::error::$BIN ($ARCH) references a library outside the bundle"
+                exit 1
+              fi
+            done
+          done
 
       - name: Upload app
         uses: actions/upload-artifact@v4

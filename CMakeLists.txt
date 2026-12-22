@@ -235,7 +235,10 @@ if (APPLE AND NOT LIBCAESIUM AND CMAKE_OSX_ARCHITECTURES)
         list(APPEND LIBCAESIUM_SLICES ${LIBCAESIUM_SOURCE_DIR}/target/${RUST_APPLE_TARGET}/${LIBCAESIUM_BUILD_TYPE}/libcaesium.dylib)
     endforeach ()
     list(APPEND LIBCAESIUM_BUILD_COMMAND
-            COMMAND lipo -create ${LIBCAESIUM_SLICES} -output ${LIBCAESIUM_OUTPUT_DIR}/libcaesium.dylib)
+            COMMAND lipo -create ${LIBCAESIUM_SLICES} -output ${LIBCAESIUM_OUTPUT_DIR}/libcaesium.dylib
+            # Each slice carries the absolute path of its own target directory as install name.
+            # Use the same relocatable one for all, or macdeployqt only fixes the host slice.
+            COMMAND install_name_tool -id @rpath/libcaesium.dylib ${LIBCAESIUM_OUTPUT_DIR}/libcaesium.dylib)
     set(LIBCAESIUM_EXTERNAL_PATH ${LIBCAESIUM_OUTPUT_DIR}/libcaesium.dylib)
 endif ()
 
