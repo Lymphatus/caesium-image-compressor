@@ -38,43 +38,43 @@ All rights reserved.</translation>
     </message>
     <message>
         <source>bytes</source>
-        <translation>مجموعه من البايت</translation>
+        <translation>بايت</translation>
     </message>
     <message>
         <source>KB</source>
-        <translation>ك ب</translation>
+        <translation>كيلوبايت</translation>
     </message>
     <message>
         <source>MB</source>
-        <translation>م ب</translation>
+        <translation>ميجابايت</translation>
     </message>
     <message>
         <source>greater than</source>
-        <translation type="unfinished"></translation>
+        <translation>أكبر من</translation>
     </message>
     <message>
         <source>equal to</source>
-        <translation type="unfinished"></translation>
+        <translation>يساوي</translation>
     </message>
     <message>
         <source>less than</source>
-        <translation type="unfinished"></translation>
+        <translation>أصغر من</translation>
     </message>
     <message>
         <source>Import list</source>
-        <translation type="unfinished"></translation>
+        <translation>قائمة الاستيراد</translation>
     </message>
     <message>
         <source>File name pattern (regex)</source>
-        <translation type="unfinished"></translation>
+        <translation>نمط اسم الملف (regex)</translation>
     </message>
     <message>
         <source>Advanced Import</source>
-        <translation type="unfinished"></translation>
+        <translation>استيراد متقدم</translation>
     </message>
     <message>
         <source>Do not import if size is</source>
-        <translation type="unfinished"></translation>
+        <translation>عدم الاستيراد إذا كان الحجم</translation>
     </message>
     <message>
         <location filename="../../src/dialogs/AdvancedImportDialog.cpp" line="21"/>
@@ -89,7 +89,7 @@ All rights reserved.</translation>
     <message>
         <location filename="../../src/dialogs/AdvancedImportDialog.cpp" line="23"/>
         <source>Import from list...</source>
-        <translation type="unfinished"></translation>
+        <translation>استيراد من قائمة...</translation>
     </message>
     <message>
         <location filename="../../src/dialogs/AdvancedImportDialog.cpp" line="129"/>
@@ -104,7 +104,7 @@ All rights reserved.</translation>
     <message>
         <location filename="../../src/dialogs/AdvancedImportDialog.cpp" line="157"/>
         <source>Import file...</source>
-        <translation type="unfinished"></translation>
+        <translation>استيراد ملف...</translation>
     </message>
 </context>
 <context>
@@ -203,13 +203,13 @@ Do you really want to continue?</source>
     <message>
         <location filename="../../src/MainWindow.cpp" line="592"/>
         <source>Please select an output folder first</source>
-        <translation type="unfinished"></translation>
+        <translation>اختر مجلد الحفظ أولًا</translation>
     </message>
     <message>
         <location filename="../../src/MainWindow.cpp" line="593"/>
         <location filename="../../src/MainWindow.cpp" line="851"/>
         <source>Ok</source>
-        <translation type="unfinished"></translation>
+        <translation>موافق</translation>
     </message>
     <message>
         <location filename="../../src/MainWindow.cpp" line="760"/>
@@ -240,7 +240,7 @@ Saved: %4 (%5%)</source>
     <message>
         <location filename="../../src/MainWindow.cpp" line="1512"/>
         <source>Recompress failed</source>
-        <translation type="unfinished"></translation>
+        <translation>إعادة ضغط الصور الفاشلة</translation>
     </message>
     <message>
         <source>Caesium Image Compressor</source>
@@ -284,11 +284,11 @@ Saved: %4 (%5%)</source>
     </message>
     <message>
         <source>Maximum output size</source>
-        <translation type="unfinished"></translation>
+        <translation>أقصى حجم للملف الناتج</translation>
     </message>
     <message>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>الوضع</translation>
     </message>
     <message>
         <source>Keep Metadata</source>
@@ -342,7 +342,7 @@ Saved: %4 (%5%)</source>
     </message>
     <message>
         <source>Height</source>
-        <translation>الطول</translation>
+        <translation>الارتفاع</translation>
     </message>
     <message>
         <source>Do not enlarge</source>
@@ -394,7 +394,7 @@ Saved: %4 (%5%)</source>
     </message>
     <message>
         <source>Format</source>
-        <translation>صيغه</translation>
+        <translation>الصيغة</translation>
     </message>
     <message>
         <source>Suffix</source>
@@ -403,11 +403,11 @@ Saved: %4 (%5%)</source>
     <message>
         <location filename="../../src/MainWindow.cpp" line="1247"/>
         <source>Preview</source>
-        <translation>لمحه</translation>
+        <translation>المعاينة</translation>
     </message>
     <message>
         <source>bytes</source>
-        <translation>مجموعه من البايت</translation>
+        <translation>بايت</translation>
     </message>
     <message>
         <source>Optimization level</source>
@@ -447,11 +447,11 @@ Saved: %4 (%5%)</source>
     </message>
     <message>
         <source>KB</source>
-        <translation>ك ب</translation>
+        <translation>كيلوبايت</translation>
     </message>
     <message>
         <source>MB</source>
-        <translation>م ب</translation>
+        <translation>ميجابايت</translation>
     </message>
     <message>
         <source>Move the original file</source>
@@ -463,11 +463,11 @@ Saved: %4 (%5%)</source>
     </message>
     <message>
         <source>Delete Permanently</source>
-        <translation>خذف بشكل دائم</translation>
+        <translation>حذف بشكل دائم</translation>
     </message>
     <message>
         <source>Converting to a new format or resizing can degrade quality even if &quot;lossless&quot; option is selected</source>
-        <translation>التحويل الي شكل جديد او التغيير في الحكم يمكن ان يقلل الجودة حتي اذا تم اخيار خيار بدون فقد باينات </translation>
+        <translation>التحويل إلى صيغة جديدة أو تغيير الأبعاد قد يقلل الجودة حتى عند اختيار «ضغط بدون فقد»</translation>
     </message>
     <message>
         <source>Compressed</source>
@@ -479,7 +479,7 @@ Saved: %4 (%5%)</source>
     </message>
     <message>
         <source>Progressive</source>
-        <translation type="unfinished"></translation>
+        <translation>إظهار الصورة تدريجيًا</translation>
     </message>
     <message>
         <source>Help</source>
@@ -528,7 +528,7 @@ Saved: %4 (%5%)</source>
     </message>
     <message>
         <source>Del</source>
-        <translation type="unfinished"></translation>
+        <translation>Del</translation>
     </message>
     <message>
         <source>Select All</source>
@@ -580,15 +580,15 @@ Saved: %4 (%5%)</source>
     </message>
     <message>
         <source>Auto preview</source>
-        <translation type="unfinished"></translation>
+        <translation>معاينة تلقائية</translation>
     </message>
     <message>
         <source>Ctrl+P</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+P</translation>
     </message>
     <message>
         <source>Advanced import...</source>
-        <translation type="unfinished"></translation>
+        <translation>استيراد متقدم...</translation>
     </message>
     <message>
         <location filename="../../src/MainWindow.cpp" line="899"/>
@@ -610,11 +610,11 @@ Saved: %4 (%5%)</source>
     </message>
     <message>
         <source>Threads priority</source>
-        <translation type="unfinished"></translation>
+        <translation>أولوية المعالجة</translation>
     </message>
     <message>
         <source>Restart</source>
-        <translation type="unfinished"></translation>
+        <translation>إعادة التشغيل</translation>
     </message>
     <message>
         <source>Close</source>
@@ -630,43 +630,43 @@ Saved: %4 (%5%)</source>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translation>تلقائي</translation>
     </message>
     <message>
         <source>Light</source>
-        <translation type="unfinished"></translation>
+        <translation>فاتح</translation>
     </message>
     <message>
         <source>Dark</source>
-        <translation type="unfinished"></translation>
+        <translation>داكن</translation>
     </message>
     <message>
         <source> threads</source>
-        <translation type="unfinished"></translation>
+        <translation> مسارات معالجة</translation>
     </message>
     <message>
         <source>No action</source>
-        <translation type="unfinished"></translation>
+        <translation>بلا إجراء</translation>
     </message>
     <message>
         <source>Close the application</source>
-        <translation type="unfinished"></translation>
+        <translation>إغلاق البرنامج</translation>
     </message>
     <message>
         <source>Sleep</source>
-        <translation type="unfinished"></translation>
+        <translation>سكون الجهاز</translation>
     </message>
     <message>
         <source>Shutdown</source>
-        <translation type="unfinished"></translation>
+        <translation>إيقاف تشغيل الجهاز</translation>
     </message>
     <message>
         <source>Open output folder</source>
-        <translation type="unfinished"></translation>
+        <translation>فتح مجلد المخرجات</translation>
     </message>
     <message>
         <source>Perform an action after successful compression</source>
-        <translation type="unfinished"></translation>
+        <translation>تنفيذ إجراء بعد نجاح الضغط</translation>
     </message>
     <message>
         <source>Changes will apply after restart</source>
@@ -678,7 +678,7 @@ Saved: %4 (%5%)</source>
     </message>
     <message>
         <source>This option applies when using command line or by dropping files to the application icon</source>
-        <translation type="unfinished"></translation>
+        <translation>يُطبق هذا الخيار عند استخدام سطر الأوامر أو إفلات الملفات على أيقونة البرنامج</translation>
     </message>
     <message>
         <source>Check updates at startup</source>
@@ -698,27 +698,27 @@ Saved: %4 (%5%)</source>
     </message>
     <message>
         <source>Multithreading</source>
-        <translation>المتعدد</translation>
+        <translation>المعالجة المتعددة</translation>
     </message>
     <message>
         <source>Skip message and warning dialogs during compression</source>
-        <translation type="unfinished"></translation>
+        <translation>تخطي نوافذ الرسائل والتحذيرات أثناء الضغط</translation>
     </message>
     <message>
         <source>Import</source>
-        <translation type="unfinished"></translation>
+        <translation>الاستيراد</translation>
     </message>
     <message>
         <source>Import only</source>
-        <translation type="unfinished"></translation>
+        <translation>استيراد فقط</translation>
     </message>
     <message>
         <source>Import and compress</source>
-        <translation type="unfinished"></translation>
+        <translation>استيراد وضغط</translation>
     </message>
     <message>
         <source>When importing files directly</source>
-        <translation type="unfinished"></translation>
+        <translation>عند استيراد الملفات مباشرة</translation>
     </message>
     <message>
         <source>Preferred language</source>
@@ -756,7 +756,7 @@ Saved: %4 (%5%)</source>
     <message>
         <location filename="../../src/models/CImage.cpp" line="204"/>
         <source>File conversion failed</source>
-        <translation></translation>
+        <translation>فشل تحويل الملف</translation>
     </message>
     <message>
         <location filename="../../src/models/CImage.cpp" line="256"/>
@@ -771,12 +771,12 @@ Saved: %4 (%5%)</source>
     <message>
         <location filename="../../src/models/CImage.cpp" line="272"/>
         <source>Cannot move original file to trash, check your permissions</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذر نقل الملف الأصلي إلى المهملات، تحقق من الأذونات الخاصة بك</translation>
     </message>
     <message>
         <location filename="../../src/models/CImage.cpp" line="275"/>
         <source>Cannot delete original file, check your permissions</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذر حذف الملف الأصلي، تحقق من الأذونات الخاصة بك</translation>
     </message>
     <message>
         <location filename="../../src/models/CImage.cpp" line="401"/>
@@ -796,12 +796,12 @@ Saved: %4 (%5%)</source>
     <message>
         <location filename="../../src/utils/Utils.cpp" line="121"/>
         <source>Ok</source>
-        <translation type="unfinished"></translation>
+        <translation>موافق</translation>
     </message>
     <message>
         <location filename="../../src/utils/Utils.cpp" line="198"/>
         <source>Same as input</source>
-        <translation type="unfinished"></translation>
+        <translation>نفس صيغة الملف الأصلي</translation>
     </message>
     <message>
         <location filename="../../src/utils/Utils.cpp" line="199"/>
@@ -826,7 +826,7 @@ Saved: %4 (%5%)</source>
     <message>
         <location filename="../../src/utils/Utils.cpp" line="231"/>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translation>تلقائي</translation>
     </message>
 </context>
 <context>
