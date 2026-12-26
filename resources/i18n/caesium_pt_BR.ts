@@ -203,13 +203,13 @@ Deseja realmente continuar?</translation>
     <message>
         <location filename="../../src/MainWindow.cpp" line="592"/>
         <source>Please select an output folder first</source>
-        <translation type="unfinished"></translation>
+        <translation>Selecione uma pasta de saída primeiro</translation>
     </message>
     <message>
         <location filename="../../src/MainWindow.cpp" line="593"/>
         <location filename="../../src/MainWindow.cpp" line="851"/>
         <source>Ok</source>
-        <translation type="unfinished"></translation>
+        <translation>Ok</translation>
     </message>
     <message>
         <location filename="../../src/MainWindow.cpp" line="760"/>
@@ -240,7 +240,7 @@ Economizado: %4 (%5%)</translation>
     <message>
         <location filename="../../src/MainWindow.cpp" line="1512"/>
         <source>Recompress failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Recomprimir os que falharam</translation>
     </message>
     <message>
         <source>Caesium Image Compressor</source>
@@ -451,7 +451,7 @@ Economizado: %4 (%5%)</translation>
     </message>
     <message>
         <source>Progressive</source>
-        <translation type="unfinished"></translation>
+        <translation>Progressivo</translation>
     </message>
     <message>
         <source>bytes</source>
@@ -611,7 +611,7 @@ Economizado: %4 (%5%)</translation>
     </message>
     <message>
         <source>Threads priority</source>
-        <translation type="unfinished"></translation>
+        <translation>Prioridade das threads</translation>
     </message>
     <message>
         <source>Restart</source>
@@ -651,15 +651,15 @@ Economizado: %4 (%5%)</translation>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished">Auto</translation>
+        <translation>Automático</translation>
     </message>
     <message>
         <source>Light</source>
-        <translation type="unfinished"></translation>
+        <translation>Claro</translation>
     </message>
     <message>
         <source>Dark</source>
-        <translation type="unfinished"></translation>
+        <translation>Escuro</translation>
     </message>
     <message>
         <source> threads</source>
@@ -797,7 +797,7 @@ Economizado: %4 (%5%)</translation>
     <message>
         <location filename="../../src/utils/Utils.cpp" line="121"/>
         <source>Ok</source>
-        <translation type="unfinished"></translation>
+        <translation>Ok</translation>
     </message>
     <message>
         <location filename="../../src/utils/Utils.cpp" line="198"/>
